@@ -1,0 +1,12 @@
+{
+  "name": "agrosmart",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix agrosmart-backend install && npm --prefix agrosmart-frontend install",
+    "build": "npm --prefix agrosmart-frontend run build",
+    "start": "npm --prefix agrosmart-backend start",
+    "db:setup": "npm --prefix agrosmart-backend run db:setup",
+    "db:demo": "npm --prefix agrosmart-backend run db:demo"
+  }
+}
