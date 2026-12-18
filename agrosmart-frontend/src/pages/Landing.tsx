@@ -10,7 +10,8 @@ import {
   Menu,
   Minus,
   Plus,
-  Smartphone,
+  ShieldCheck,
+  Sprout,
   Star,
   X,
 } from "lucide-react";
@@ -29,7 +30,7 @@ const HARVESTS: Array<{ id: string; name: string; photo: string; cycle: string; 
     name: "Cabai Rawit & Merah",
     photo: "chili",
     cycle: "Panen ±75–85 HST",
-    note: "Komoditas unggulan kebun kelompok dan pekarangan anggota dengan pemantauan bercak daun & kutu daun.",
+    note: "Komoditas unggulan kebun kelompok dengan pemantauan bercak daun & kutu daun.",
     plant: { id: "cabai", name: "Cabai", icon: "flame", color: "#e0523a", baseWater: 1, fertilizeEvery: 14, pestCheckEvery: 3, tip: "" },
   },
   {
@@ -37,7 +38,7 @@ const HARVESTS: Array<{ id: string; name: string; photo: string; cycle: string; 
     name: "Tomat Sayur Polybag",
     photo: "tomato",
     cycle: "Panen ±60–70 HST",
-    note: "Dibudidayakan di polybag dengan ajir bambu dan jadwal siram pangkal batang untuk cegah jamur.",
+    note: "Dibudidayakan di polybag dengan ajir bambu dan siram pangkal batang.",
     plant: { id: "tomat", name: "Tomat", icon: "cherry", color: "#d9363e", baseWater: 1, fertilizeEvery: 14, pestCheckEvery: 3, tip: "" },
   },
   {
@@ -45,15 +46,15 @@ const HARVESTS: Array<{ id: string; name: string; photo: string; cycle: string; 
     name: "Kangkung, Sawi & Bayam",
     photo: "leaf",
     cycle: "Panen cepat ±25–30 HST",
-    note: "Sayuran daun harian warga Patikraja dengan panen bergilir mingguan tanpa pestisida kimia berlebih.",
+    note: "Sayuran daun harian warga Patikraja dengan panen bergilir mingguan.",
     plant: { id: "kangkung", name: "Kangkung", icon: "leaf", color: "#2f8f4e", baseWater: 2, fertilizeEvery: 10, pestCheckEvery: 3, tip: "" },
   },
   {
     id: "hidroponik",
-    name: "Selada & Sayur Hidroponik",
+    name: "Selada & Hidroponik",
     photo: "hydro",
     cycle: "Panen ±35–40 HST",
-    note: "Sistem tanam hemat air di lahan pekarangan sempit yang bersih dan mudah dipantau nutrisinya.",
+    note: "Sistem tanam hemat air untuk lahan pekarangan sempit yang bersih.",
     plant: { id: "selada", name: "Selada", icon: "salad", color: "#7bb661", baseWater: 2, fertilizeEvery: 10, pestCheckEvery: 3, tip: "" },
   },
 ];
@@ -64,8 +65,8 @@ const EDU_PREVIEWS = [
     tag: "Tips",
     photo: "chili",
     readMinutes: 4,
-    title: "Tips Merawat Tanaman Cabai di Musim Hujan",
-    summary: "Langkah sederhana menjaga drainase polybag dan mengurangi kelembapan agar cabai bebas jamur.",
+    title: "Tips Merawat Cabai di Musim Hujan",
+    summary: "Jaga drainase polybag dan kurangi kelembapan agar tanaman cabai tetap bebas jamur.",
     body: [
       "Pastikan lubang pembuangan polybag tidak tersumbat tanah agar akar cabai tidak tergenang saat hujan lebat.",
       "Pangkas daun bagian bawah yang menyentuh tanah dan atur jarak tanam supaya sirkulasi udara tetap lancar.",
@@ -77,11 +78,11 @@ const EDU_PREVIEWS = [
     tag: "Artikel",
     photo: "leaf",
     readMinutes: 6,
-    title: "Mengenal Ciri Penyakit Daun pada Tanaman Sayur",
+    title: "Mengenal Ciri Penyakit Daun Sayuran",
     summary: "Kenali bercak cokelat, tepung putih, dan daun menguning sejak dini sebelum menular.",
     body: [
       "Bercak bulat berwarna cokelat atau hitam dengan tepi kuning sering menjadi tanda awal infeksi jamur daun.",
-      "Petik daun sakit dan buang jauh dari kebun (jangan dijadikan kompos), serta siram di pangkal batang, bukan membasahi daun.",
+      "Petik daun sakit dan buang jauh dari kebun (jangan dijadikan kompos), serta siram di pangkal batang.",
       "Gunakan fitur Diagnosis Foto AI di AgroSmart untuk melihat kemungkinan penyakit dan jadwal pemulihannya.",
     ],
   },
@@ -90,8 +91,8 @@ const EDU_PREVIEWS = [
     tag: "Tutorial",
     photo: "soil",
     readMinutes: 3,
-    title: "Cara Mengukur Kelembapan & pH Tanah Kebun",
-    summary: "Panduan praktis memakai soil tester sebelum menyiram dan memberi pupuk pada tanaman pekarangan.",
+    title: "Cara Mengukur Kelembapan & pH Tanah",
+    summary: "Panduan praktis memakai soil tester sebelum menyiram dan memberi pupuk pekarangan.",
     body: [
       "Bersihkan ujung alat sebelum ditancapkan ke tanah dekat area perakaran, hindari menyentuh batu atau kerikil.",
       "Tunggu beberapa detik hingga jarum/angka stabil lalu ukur di 2–3 titik berbeda agar mendapat rata-rata yang pas.",
@@ -121,7 +122,7 @@ const TESTIMONIALS = [
 const FAQS = [
   {
     q: "Apakah AgroSmart Dewi Sri gratis digunakan?",
-    a: "Ya, seluruh fitur utama—mulai dari Diagnosis Penyakit Tanaman AI, cuaca pertanian Patikraja, jadwal perawatan berkala, hingga edukasi—dapat dipakai secara gratis setelah mendaftar akun.",
+    a: "Ya, seluruh fitur utama—mulai dari Diagnosis Penyakit Tanaman AI, cuaca pertanian Patikraja, jadwal perawatan berkala, hingga edukasi—dapat dipakai gratis setelah mendaftar akun.",
   },
   {
     q: "Bagaimana cara kerja Diagnosis Penyakit AI?",
@@ -129,7 +130,7 @@ const FAQS = [
   },
   {
     q: "Bagaimana cara memasang AgroSmart sebagai aplikasi di HP?",
-    a: "Buka agrosmartdewisri.my.id lewat Chrome (Android) atau Safari (iPhone), lalu klik 'Install Aplikasi' atau pilih 'Tambahkan ke Layar Utama' di menu browser. Tidak perlu mengunduh lewat Play Store.",
+    a: "Buka agrosmartdewisri.my.id lewat Chrome (Android) atau Safari (iPhone), lalu klik 'Install Aplikasi' atau pilih 'Tambahkan ke Layar Utama' di menu browser.",
   },
   {
     q: "Apa saja yang bisa dipantau setelah masuk akun?",
@@ -149,7 +150,7 @@ export default function Landing() {
   const [installModalOpen, setInstallModalOpen] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
 
-  // Animasi muncul halus saat section masuk layar (hanya transform & opacity)
+  // Animasi muncul halus saat section masuk layar
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>(".lp-reveal"));
     if (!("IntersectionObserver" in window)) {
@@ -165,7 +166,7 @@ export default function Landing() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -196,20 +197,24 @@ export default function Landing() {
   };
 
   const filteredEdu = eduFilter === "Semua" ? EDU_PREVIEWS : EDU_PREVIEWS.filter((e) => e.tag === eduFilter);
-  const bannerPhoto = getPhoto("hero");
+  const heroPhoto = getPhoto("hero");
   const leafPhoto = getPhoto("leaf");
+  const chiliPhoto = getPhoto("chili");
+  const tomatoPhoto = getPhoto("tomato");
+  const ricePhoto = getPhoto("rice");
+  const pestPhoto = getPhoto("pest");
 
   return (
     <div className="lp-page">
-      {/* Navigasi atas */}
+      {/* Navigasi Pill (gaya Farmguard) */}
       <header className="lp-nav-wrap">
         <nav className="lp-nav" aria-label="Navigasi utama">
           <a href="#beranda" className="lp-logo-link">
             <img src={logo} alt="AgroSmart KWT Dewi Sri Patikraja" className="lp-logo" />
           </a>
 
-          <div className="lp-nav-links">
-            <a href="#beranda">Beranda</a>
+          <div className="lp-nav-pill">
+            <a href="#beranda" className="active">Beranda</a>
             <a href="#keunggulan">Keunggulan</a>
             <a href="#panen">KWT &amp; Panen</a>
             <a href="#edukasi">Edukasi</a>
@@ -239,33 +244,27 @@ export default function Landing() {
             <a href="#keunggulan" onClick={() => setMenuOpen(false)}>Keunggulan</a>
             <a href="#panen" onClick={() => setMenuOpen(false)}>KWT &amp; Hasil Panen</a>
             <a href="#edukasi" onClick={() => setMenuOpen(false)}>Edukasi Pertanian</a>
-            <a href="#aplikasi" onClick={() => setMenuOpen(false)}>Aplikasi HP</a>
             <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
             <div className="lp-mobile-cta">
-              <Link to="/masuk" className="btn-outline full" onClick={() => setMenuOpen(false)}>Masuk Akun</Link>
+              <Link to="/masuk" className="btn-outline full" onClick={() => setMenuOpen(false)}>Masuk</Link>
               <Link to="/daftar" className="btn-green full" onClick={() => setMenuOpen(false)}>Mulai Sekarang</Link>
             </div>
           </div>
         )}
       </header>
 
-      {/* Hero */}
+      {/* Hero + Mozaik 5 Kolom */}
       <section id="beranda" className="lp-hero">
         <div className="lp-contour" aria-hidden="true" />
         <div className="lp-hero-inner">
-          <a href="#panen" className="lp-hero-pill">
-            <span className="lp-pill-tag">Baru</span>
-            <span>KWT Dewi Sri Patikraja</span>
-            <ArrowRight size={13} />
-          </a>
-
           <h1 className="lp-hero-title">
-            Pertanian Cerdas,<br />Panen Berkualitas
+            Pertanian <span className="lp-highlight">Berkelanjutan</span><br />
+            untuk Kebun KWT Dewi Sri
           </h1>
 
           <p className="lp-hero-sub">
-            Mendampingi anggota KWT Dewi Sri Patikraja dan petani lokal dengan Diagnosis Penyakit AI, cuaca
-            pertanian realtime, serta jadwal perawatan tanaman berkala.
+            Mendampingi petani dan warga Patikraja merawat tanaman lebih cerdas lewat Diagnosis Penyakit AI,
+            cuaca lokal realtime, dan jadwal perawatan rutin.
           </p>
 
           <div className="lp-hero-actions">
@@ -278,16 +277,126 @@ export default function Landing() {
               <span className="lp-arrow-badge green"><Download size={14} /></span>
             </button>
           </div>
+
+          {/* 5 Kartu Mozaik (referensi Farmguard, responsif 2 kolom di HP) */}
+          <div className="lp-mosaic">
+            {/* Kolom 1: Kartu Sage + Pill Gelap */}
+            <div className="lp-m-col tall">
+              <div className="lp-m-card sage">
+                <div className="lp-m-stat">96%</div>
+                <p>Akurasi analisis foto daun untuk deteksi dini jamur, hama, &amp; layu tanaman.</p>
+                <Link to="/daftar" className="lp-m-pill-btn">
+                  <span>Coba Diagnosis</span>
+                  <span className="lp-mini-dot"><ArrowUpRight size={12} /></span>
+                </Link>
+              </div>
+              <div className="lp-m-chip">
+                <Sprout size={15} />
+                <span>12+ Panduan Komoditas KWT</span>
+              </div>
+            </div>
+
+            {/* Kolom 2: Kartu Foto Petani/Hama */}
+            <div className="lp-m-col mid">
+              <div className="lp-m-photo dark-grad">
+                {(pestPhoto || heroPhoto) && (
+                  <img src={pestPhoto || heroPhoto} alt="Pemeriksaan daun tanaman KWT Dewi Sri" />
+                )}
+                <p className="lp-m-caption">
+                  Pendampingan kebun pekarangan anggota KWT Dewi Sri Patikraja agar panen lebih terjaga.
+                </p>
+              </div>
+            </div>
+
+            {/* Kolom 3: Foto Lahan Tengah */}
+            <div className="lp-m-col low">
+              <div className="lp-m-photo solo">
+                {(ricePhoto || heroPhoto) && <img src={ricePhoto || heroPhoto} alt="Lahan hijau Patikraja" />}
+              </div>
+            </div>
+
+            {/* Kolom 4: Kartu Pasang Aplikasi Ringkas */}
+            <div className="lp-m-col mid">
+              <div className="lp-m-card soft-green">
+                <p className="lp-m-lead">Buka langsung dari layar utama HP Android &amp; iPhone</p>
+                <div className="lp-m-row">
+                  <span className="lp-m-tag">Aplikasi Web</span>
+                  <button type="button" className="lp-mini-round" onClick={handleInstall} aria-label="Install Aplikasi">
+                    <Download size={14} />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Kolom 5: Foto Bibit + Pill Cuaca */}
+            <div className="lp-m-col tall">
+              <div className="lp-m-photo top-tall">
+                {(tomatoPhoto || chiliPhoto) && <img src={tomatoPhoto || chiliPhoto} alt="Tanaman sehat polybag" />}
+                <Link to="/masuk" className="lp-m-float-btn">
+                  <span>Pantau Kebun</span>
+                  <span className="lp-mini-dot"><ArrowUpRight size={12} /></span>
+                </Link>
+              </div>
+              <div className="lp-m-chip">
+                <ShieldCheck size={15} />
+                <span>Cuaca Patikraja Realtime</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Bento Grid dengan Ilustrasi Motion Vektor & Foto Real */}
+      {/* Editorial Statement dengan Inline Photo Pills (gaya Farmguard) */}
+      <section className="lp-section lp-reveal">
+        <p className="lp-editorial">
+          BERSAMA{" "}
+          {heroPhoto && <img src={heroPhoto} alt="" className="lp-inline-pic" />}{" "}
+          KELOMPOK WANITA TANI DEWI SRI PATIKRAJA, KAMI MENJAGA PERTUMBUHAN{" "}
+          {leafPhoto && <img src={leafPhoto} alt="" className="lp-inline-pic" />}{" "}
+          TANAMAN PEKARANGAN MELALUI EDUKASI PRAKTIS, PANTAUAN CUACA, DAN{" "}
+          {chiliPhoto && <img src={chiliPhoto} alt="" className="lp-inline-pic" />}{" "}
+          SOLUSI DIAGNOSIS AI UNTUK PANEN SEHAT SETIAP MUSIM.
+        </p>
+
+        {/* Intro & 4 Angka Kunci */}
+        <div className="lp-metrics-head">
+          <h2>Wujudkan kebun pekarangan yang lebih produktif &amp; terukur</h2>
+          <p>
+            AgroSmart menyatukan pencatatan tanaman harian, deteksi gejala penyakit berbasis foto, dan pengetahuan
+            budidaya ramah lingkungan dalam satu tempat.
+          </p>
+        </div>
+
+        <div className="lp-metrics-grid">
+          <div className="lp-metric">
+            <small>Komoditas</small>
+            <b>12+ Jenis</b>
+            <span>Cabai, tomat, sayur daun &amp; buah</span>
+          </div>
+          <div className="lp-metric">
+            <small>Diagnosis AI</small>
+            <b>24/7 Aktif</b>
+            <span>Analisis foto gejala penyakit cepat</span>
+          </div>
+          <div className="lp-metric">
+            <small>Prakiraan Cuaca</small>
+            <b>Realtime</b>
+            <span>Data cuaca wilayah Patikraja</span>
+          </div>
+          <div className="lp-metric">
+            <small>Akses Warga</small>
+            <b>100% Gratis</b>
+            <span>Bisa di web maupun install di HP</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Bento Grid 5 Kartu dengan Ilustrasi Motion Vektor & Foto Real (gaya Agrotive) */}
       <section id="keunggulan" className="lp-section lp-reveal">
         <div className="lp-kicker">Keunggulan</div>
         <h2 className="lp-h2">Mengapa <em>AgroSmart Dewi Sri?</em></h2>
 
         <div className="lp-bento">
-          {/* Kartu 1: Lime — Diagnosis Scanner Motion SVG */}
           <div className="lp-bento-card lp-bento-lime">
             <div className="lp-bento-art" aria-hidden="true">
               <svg viewBox="0 0 180 100" className="lp-svg-scan" fill="none">
@@ -315,7 +424,6 @@ export default function Landing() {
             </div>
           </div>
 
-          {/* Kartu 2: Soft — Organic Seal Motion SVG */}
           <div className="lp-bento-card lp-bento-soft lp-bento-organic">
             <div className="lp-bento-seal" aria-hidden="true">
               <svg viewBox="0 0 132 132" className="lp-svg-seal" fill="none">
@@ -334,7 +442,6 @@ export default function Landing() {
             </div>
           </div>
 
-          {/* Kartu 3: Tall Deep Green — Rotating Care Cycle Motion SVG */}
           <div className="lp-bento-card lp-bento-dark">
             <div className="lp-dark-emblem" aria-hidden="true">
               <svg viewBox="0 0 210 210" className="lp-svg-cycle" fill="none">
@@ -360,7 +467,6 @@ export default function Landing() {
             </div>
           </div>
 
-          {/* Kartu 4: Wide Soft — Agri-Tech Flask & Weather Motion SVG */}
           <div className="lp-bento-card lp-bento-soft lp-bento-wide">
             <div className="lp-wide-copy">
               <h3>Cuaca &amp; Teknologi Kebun</h3>
@@ -387,32 +493,18 @@ export default function Landing() {
             </div>
           </div>
 
-          {/* Kartu 5: Foto Real Makro Daun */}
           <div className="lp-bento-card lp-bento-photo">
-            {leafPhoto ? (
-              <img src={leafPhoto} alt="Daun tanaman sehat kebun KWT Dewi Sri Patikraja" />
-            ) : (
-              <div className="lp-photo-fallback" />
-            )}
+            {leafPhoto && <img src={leafPhoto} alt="Daun tanaman sehat kebun KWT Dewi Sri Patikraja" />}
           </div>
         </div>
       </section>
 
-      {/* Mengenal KWT Dewi Sri & Hasil Panen */}
+      {/* Hasil Panen KWT Dewi Sri */}
       <section id="panen" className="lp-section lp-reveal">
-        <div className="lp-statement">
-          <div className="lp-kicker"><MapPin size={12} /> Patikraja, Banyumas</div>
-          <p className="lp-statement-text">
-            Mendukung <strong>Kelompok Wanita Tani (KWT) Dewi Sri Patikraja</strong> dalam merawat kebun kelompok
-            dan pekarangan rumah warga. Kami memadukan <span>kearifan lokal bertani</span> dengan teknologi cerdas
-            untuk <span>menekan risiko gagal panen</span> dan menjaga kesegaran sayur keluarga.
-          </p>
-        </div>
-
         <div className="lp-subhead">
           <div>
-            <div className="lp-kicker">Kebun Kelompok</div>
-            <h2 className="lp-h2">Hasil Panen &amp; Komoditas</h2>
+            <div className="lp-kicker"><MapPin size={12} /> KWT Dewi Sri Patikraja</div>
+            <h2 className="lp-h2">Hasil Panen &amp; <span className="lp-highlight">Komoditas</span></h2>
           </div>
           <Link to="/daftar" className="lp-inline-link">Kelola tanaman Anda <ArrowRight size={15} /></Link>
         </div>
@@ -421,17 +513,21 @@ export default function Landing() {
           {HARVESTS.map((h) => {
             const pic = getPhoto(h.photo);
             return (
-              <article key={h.id} className="lp-harvest-card">
-                <div className="lp-harvest-thumb">
+              <article key={h.id} className="lp-fg-card">
+                <div className="lp-fg-thumb">
                   {pic && <img src={pic} alt={h.name} loading="lazy" />}
                   <span className="lp-harvest-badge">{h.cycle}</span>
                 </div>
-                <div className="lp-harvest-body">
+                <div className="lp-fg-body">
                   <div className="lp-harvest-title">
-                    <PlantIcon plant={h.plant} size={32} />
+                    <PlantIcon plant={h.plant} size={30} />
                     <h3>{h.name}</h3>
                   </div>
                   <p>{h.note}</p>
+                  <Link to="/daftar" className="lp-fg-link">
+                    <span>Pantau tanaman</span>
+                    <ArrowUpRight size={13} />
+                  </Link>
                 </div>
               </article>
             );
@@ -444,7 +540,7 @@ export default function Landing() {
         <div className="lp-subhead">
           <div>
             <div className="lp-kicker">Edukasi Terbuka</div>
-            <h2 className="lp-h2">Pelajari Cara Merawat Kebun</h2>
+            <h2 className="lp-h2">Pelajari Cara <span className="lp-highlight">Merawat Kebun</span></h2>
           </div>
           <div className="lp-filter-row" role="tablist" aria-label="Kategori edukasi">
             {(["Semua", "Tips", "Artikel", "Tutorial"] as const).map((t) => (
@@ -464,73 +560,23 @@ export default function Landing() {
           {filteredEdu.map((item) => {
             const pic = getPhoto(item.photo);
             return (
-              <article key={item.id} className="lp-edu-card">
-                <div className="lp-edu-thumb">
+              <article key={item.id} className="lp-fg-card">
+                <div className="lp-fg-thumb tall">
                   {pic && <img src={pic} alt={item.title} loading="lazy" />}
-                  <span className="lp-edu-tag">{item.tag}</span>
+                  <span className="lp-edu-tag">{item.tag} · {item.readMinutes} mnt</span>
                 </div>
-                <div className="lp-edu-body">
-                  <small>{item.readMinutes} menit baca</small>
+                <div className="lp-fg-body">
                   <h3>{item.title}</h3>
                   <p>{item.summary}</p>
-                  <button type="button" className="lp-edu-read" onClick={() => setActiveEdu(item)}>
-                    <BookOpen size={14} /> Baca ringkasan
+                  <button type="button" className="lp-fg-link" onClick={() => setActiveEdu(item)}>
+                    <BookOpen size={13} />
+                    <span>Baca ringkasan</span>
+                    <ArrowUpRight size={13} />
                   </button>
                 </div>
               </article>
             );
           })}
-        </div>
-      </section>
-
-      {/* Akses Praktis di HP dengan Ilustrasi Motion Interaktif */}
-      <section id="aplikasi" className="lp-section lp-reveal">
-        <div className="lp-app-card">
-          <div className="lp-app-copy">
-            <div className="lp-kicker"><Smartphone size={12} /> Akses Praktis</div>
-            <h2 className="lp-h2">Simpan AgroSmart ke Layar Utama HP</h2>
-            <p>
-              Buka kebun digital KWT Dewi Sri langsung dari layar depan Android atau iPhone hanya dengan satu sentuhan—ringan,
-              cepat, dan selalu diperbarui otomatis.
-            </p>
-            <div className="lp-app-actions">
-              <button type="button" className="lp-btn-primary" onClick={handleInstall}>
-                <span>{pwa.installed ? "Aplikasi Sudah Terpasang" : "Install Aplikasi"}</span>
-                <span className="lp-arrow-badge light"><Download size={14} /></span>
-              </button>
-              <Link to="/masuk" className="lp-btn-outline">Masuk Lewat Web</Link>
-            </div>
-          </div>
-
-          <div className="lp-app-stage" aria-hidden="true">
-            <div className="lp-stage-glow" />
-            <div className="lp-stage-card main" onClick={handleInstall}>
-              <div className="lp-stage-top">
-                <img src="/pwa-192.png" alt="" className="lp-stage-icon" />
-                <div>
-                  <b>AgroSmart Dewi Sri</b>
-                  <small>agrosmartdewisri.my.id</small>
-                </div>
-                <span className="lp-stage-dot" />
-              </div>
-              <div className="lp-stage-wave">
-                <span />
-                <span />
-                <span />
-                <span />
-              </div>
-              <div className="lp-stage-foot">
-                <span>✓ Siap dipasang di layar utama</span>
-              </div>
-            </div>
-
-            <div className="lp-stage-float f1">
-              <span>28°C · Patikraja</span>
-            </div>
-            <div className="lp-stage-float f2">
-              <span>AI Scan · 96%</span>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -619,8 +665,8 @@ export default function Landing() {
         <div
           className="lp-cta-banner"
           style={
-            bannerPhoto
-              ? { backgroundImage: `linear-gradient(120deg, rgba(11, 56, 28, .86), rgba(22, 92, 46, .72)), url(${bannerPhoto})` }
+            heroPhoto
+              ? { backgroundImage: `linear-gradient(120deg, rgba(11, 56, 28, .86), rgba(22, 92, 46, .72)), url(${heroPhoto})` }
               : undefined
           }
         >
@@ -630,15 +676,15 @@ export default function Landing() {
               <span>Mulai Sekarang</span>
               <span className="lp-arrow-badge light"><ArrowUpRight size={15} /></span>
             </Link>
-            <Link to="/masuk" className="lp-btn-glass">
-              <span>Masuk Akun</span>
-              <span className="lp-arrow-badge"><ArrowUpRight size={15} /></span>
-            </Link>
+            <button type="button" className="lp-btn-glass" onClick={handleInstall}>
+              <span>{pwa.installed ? "Aplikasi Terpasang" : "Install Aplikasi"}</span>
+              <span className="lp-arrow-badge"><Download size={14} /></span>
+            </button>
           </div>
         </div>
       </section>
 
-      {/* Footer & Wordmark */}
+      {/* Footer & Giant Wordmark */}
       <footer className="lp-footer">
         <div className="lp-footer-top">
           <div className="lp-footer-brand">
@@ -709,7 +755,7 @@ export default function Landing() {
             <div className="lp-install-steps">
               <div className="lp-install-step">
                 <b>1. Buka di Chrome (Android) atau Safari (iPhone)</b>
-                <p>Jika membuka link dari WhatsApp/Instagram, pilih <em>Buka di browser</em> terlebih dahulu.</p>
+                <p>Jika membuka link dari WhatsApp/Instagram, ketuk menu lalu pilih <em>Buka di browser</em> dahulu.</p>
               </div>
               <div className="lp-install-step">
                 <b>2. Pilih menu Pasang / Tambahkan ke Layar Utama</b>
