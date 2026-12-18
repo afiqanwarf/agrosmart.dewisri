@@ -41,8 +41,18 @@ app.use("/api", routes);
 app.use("/api", notFound);
 
 if (FRONTEND_DIST) {
-  app.use(express.static(FRONTEND_DIST, { maxAge: "1d" }));
+  app.use(
+    express.static(FRONTEND_DIST, {
+      maxAge: "1d",
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith("sw.js") || filePath.endsWith("index.html")) {
+          res.setHeader("Cache-Control", "no-cache");
+        }
+      },
+    })
+  );
   app.get("*", (_req, res) => {
+    res.setHeader("Cache-Control", "no-cache");
     res.sendFile(path.join(FRONTEND_DIST, "index.html"));
   });
 } else {
