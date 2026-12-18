@@ -47,8 +47,6 @@ export default function Login() {
       title="Selamat Datang Kembali"
       subtitle="Masuk untuk memantau tanaman dan hasil diagnosis Anda"
     >
-      <GoogleSignInButton onError={setError} dividerText="atau masuk dengan email / HP" />
-
       <form className="auth-form" onSubmit={handleSubmit}>
         <label className="label" htmlFor="identifier">Email (Gmail) atau Nomor HP</label>
         <div className="auth-input-wrap">
@@ -88,10 +86,12 @@ export default function Login() {
 
         {error && <div className="auth-error" role="alert">{error}</div>}
 
-        <button type="submit" className="btn-green full" disabled={loading || !identifier.trim() || !password}>
+        <button type="submit" className="btn-green full auth-submit" disabled={loading || !identifier.trim() || !password}>
           {loading ? <><Loader2 className="spin" size={18} /> Memproses…</> : "Masuk"}
         </button>
       </form>
+
+      <GoogleSignInButton onError={setError} dividerText="atau lanjutkan dengan" />
 
       <div className="auth-footer">
         <p className="auth-switch">Belum punya akun? <Link to="/daftar">Daftar sekarang</Link></p>

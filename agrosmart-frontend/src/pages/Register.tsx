@@ -38,10 +38,8 @@ export default function Register() {
     <AuthShell
       mode="register"
       title="Buat Akun Baru"
-      subtitle="Daftar cepat dengan Google atau alamat Gmail Anda"
+      subtitle="Daftar cepat untuk memantau kebun bersama KWT Dewi Sri"
     >
-      <GoogleSignInButton onError={setError} dividerText="atau daftar dengan email" />
-
       <form className="auth-form" onSubmit={handleSubmit}>
         <label className="label" htmlFor="name">Nama lengkap</label>
         <div className="auth-input-wrap">
@@ -94,10 +92,12 @@ export default function Register() {
 
         {error && <div className="auth-error" role="alert">{error}</div>}
 
-        <button type="submit" className="btn-green full" disabled={loading || !name.trim() || !email.trim() || !password}>
+        <button type="submit" className="btn-green full auth-submit" disabled={loading || !name.trim() || !email.trim() || !password}>
           {loading ? <><Loader2 className="spin" size={18} /> Memproses…</> : "Buat Akun"}
         </button>
       </form>
+
+      <GoogleSignInButton onError={setError} dividerText="atau daftar dengan" />
 
       <div className="auth-footer">
         <p className="auth-switch">Sudah punya akun? <Link to="/masuk">Masuk di sini</Link></p>
