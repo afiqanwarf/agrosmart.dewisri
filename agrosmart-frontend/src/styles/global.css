@@ -588,7 +588,7 @@ input, textarea { caret-color: var(--green); }
 }
 .btn-google:hover:not(:disabled) { background: #f7f8f8; border-color: #c6c9cc; }
 .auth-divider {
-  display: flex; align-items: center; gap: 10px; margin: 16px 0 2px;
+  display: flex; align-items: center; gap: 10px; margin: 14px 0 10px;
   color: var(--muted); font-size: 12px; text-align: center;
 }
 .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }

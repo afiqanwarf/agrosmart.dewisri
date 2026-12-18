@@ -90,8 +90,8 @@ export default function GoogleSignInButton({
 
   return (
     <>
-      <div ref={btnRef} className="google-gsi" />
       {dividerText && <div className="auth-divider"><span>{dividerText}</span></div>}
+      <div ref={btnRef} className="google-gsi" />
     </>
   );
 }
