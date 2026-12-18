@@ -50,13 +50,17 @@ export async function ensureSchema() {
     )
   `);
 
-  const [[{ videoCount }]] = await pool.query("SELECT COUNT(*) AS videoCount FROM articles WHERE tag = 'Video'");
-  if (Number(videoCount) === 0) {
-    for (const a of seedArticles.filter((x) => x.tag === "Video")) {
-      await pool.query(
-        "INSERT INTO articles (title, summary, content, tag, kind, video_url, read_minutes) VALUES (?, ?, ?, ?, ?, ?, ?)",
-        [a.title, a.summary, a.content, a.tag, a.kind, a.videoUrl ?? null, a.readMinutes]
-      );
-    }
+  const [[counts]] = await pool.query(
+    "SELECT SUM(tag != 'Video') AS readCount, SUM(tag = 'Video') AS videoCount FROM articles"
+  );
+  const missingArticles = [
+    ...(Number(counts.readCount ?? 0) === 0 ? seedArticles.filter((x) => x.tag !== "Video") : []),
+    ...(Number(counts.videoCount ?? 0) === 0 ? seedArticles.filter((x) => x.tag === "Video") : []),
+  ];
+  for (const a of missingArticles) {
+    await pool.query(
+      "INSERT INTO articles (title, summary, content, tag, kind, video_url, read_minutes) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      [a.title, a.summary, a.content, a.tag, a.kind, a.videoUrl ?? null, a.readMinutes]
+    );
   }
 }
