@@ -8,8 +8,10 @@ for (const key of ["JWT_SECRET", "DB_NAME"]) {
   }
 }
 
+const rawPort = (process.env.PORT || "").trim();
+
 export const env = {
-  port: Number(process.env.PORT) || 4000,
+  port: rawPort ? (/^\d+$/.test(rawPort) ? Number(rawPort) : rawPort) : 4000,
   nodeEnv: process.env.NODE_ENV || "development",
   jwtSecret: process.env.JWT_SECRET,
   jwtExpires: process.env.JWT_EXPIRES || "7d",
