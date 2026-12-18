@@ -386,32 +386,29 @@ input, textarea { caret-color: var(--green); }
 .auth-brand-row { display: flex; align-items: center; justify-content: center; }
 .auth-brand-logo { height: 48px; width: auto; max-width: 100%; object-fit: contain; display: block; }
 
-.auth-mobile-showcase {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fbf9 100%);
-  border: 1px solid #e5efe7; border-radius: 18px; padding: 14px;
-  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
-  box-shadow: 0 8px 24px rgba(16, 62, 28, .06);
-}
-.auth-mobile-illus {
-  position: relative; width: 118px; height: 60px;
+.auth-mobile-vector {
   display: flex; align-items: center; justify-content: center;
+  margin: 2px 0 4px;
 }
-.auth-illus-ring {
-  width: 52px; height: 52px; border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #e8f6ec, #cde9d5);
-  color: var(--green-dark); display: grid; place-items: center;
-  box-shadow: 0 6px 16px rgba(29, 107, 53, .14);
+.auth-mobile-vector svg { width: 204px; height: 110px; display: block; overflow: visible; }
+.vec-sun { transform-origin: 174px 30px; animation: vecBob 3.6s ease-in-out infinite; }
+.vec-drop { transform-origin: 46px 48px; animation: vecBob 3.2s ease-in-out .5s infinite; }
+.vec-badge { transform-origin: 155px 78px; animation: vecBob 4s ease-in-out .25s infinite; }
+.vec-plant { transform-origin: 110px 86px; animation: vecSway 3.8s ease-in-out infinite; }
+.vec-scan { animation: vecScan 2.8s ease-in-out infinite; }
+
+@keyframes vecBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
-.auth-illus-chip {
-  position: absolute; display: inline-flex; align-items: center; gap: 4px;
-  padding: 3px 8px; border-radius: 99px; font-size: 10px; font-weight: 700;
-  background: #fff; color: var(--green-dark); border: 1px solid #dce9df;
-  box-shadow: 0 4px 10px rgba(15, 58, 28, .08);
+@keyframes vecSway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(2deg); }
 }
-.auth-illus-chip.top { top: 2px; right: 0; }
-.auth-illus-chip.bot { bottom: 2px; left: 0; }
-.auth-mobile-copy b { display: block; font-size: 14px; color: var(--text); }
-.auth-mobile-copy p { font-size: 12px; line-height: 1.45; color: var(--muted); margin-top: 2px; }
+@keyframes vecScan {
+  0%, 100% { transform: translateY(0); opacity: .75; }
+  50% { transform: translateY(28px); opacity: 1; }
+}
 
 .auth-panel-body { width: 100%; }
 .auth-head { margin-bottom: 12px; text-align: left; }
@@ -463,7 +460,7 @@ input, textarea { caret-color: var(--green); }
     display: grid; grid-template-columns: 1fr 1.08fr; gap: 12px; min-height: 640px;
     box-shadow: 0 24px 60px rgba(12, 42, 22, .11);
   }
-  .auth-mobile-showcase { display: none; }
+  .auth-mobile-vector { display: none; }
   .auth-panel { padding: 20px 34px 16px; justify-content: space-between; }
   .auth-brand-row { justify-content: flex-start; }
   .auth-brand-logo { height: 42px; }
@@ -491,17 +488,39 @@ input, textarea { caret-color: var(--green); }
     position: absolute; background: rgba(255, 255, 255, .97); color: var(--text);
     border-radius: 14px; padding: 13px 15px; border: 1px solid rgba(255, 255, 255, .85);
     box-shadow: 0 18px 36px rgba(4, 24, 12, .28);
-    cursor: pointer; transition: transform .25s ease, box-shadow .25s ease, opacity .25s ease;
-    opacity: .92;
+    cursor: pointer;
+    transition: transform .55s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease, opacity .45s ease;
   }
-  .auth-mini-card:hover { opacity: 1; transform: translateY(-3px); }
+  .auth-mini-card.is-back {
+    opacity: .74; transform: scale(.94);
+    animation: authFloatSlow 6s ease-in-out infinite;
+  }
+  .auth-mini-card:hover { opacity: .96; }
   .auth-mini-card.is-focus {
-    opacity: 1; z-index: 6; transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 24px 48px rgba(4, 24, 12, .4);
+    opacity: 1; z-index: 6; transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 26px 52px rgba(4, 24, 12, .45), 0 0 0 2px rgba(156, 230, 179, .45);
+    animation: authFloatFocus 4.2s ease-in-out infinite;
   }
   .card-diag { top: 4px; left: 8px; width: 224px; z-index: 2; }
-  .card-weather { top: 76px; right: 6px; width: 218px; z-index: 3; }
-  .card-care { bottom: 4px; left: 32px; width: 232px; z-index: 4; }
+  .card-weather { top: 76px; right: 6px; width: 218px; z-index: 3; animation-delay: .8s; }
+  .card-care { bottom: 4px; left: 32px; width: 232px; z-index: 4; animation-delay: 1.5s; }
+
+  @keyframes authFloatSlow {
+    0%, 100% { transform: scale(.94) translateY(0); }
+    50% { transform: scale(.94) translateY(-4px); }
+  }
+  @keyframes authFloatFocus {
+    0%, 100% { transform: translateY(-6px) scale(1.04); }
+    50% { transform: translateY(-11px) scale(1.04); }
+  }
+  @keyframes authCopyIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes authBarFill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
 
   .mini-head {
     display: flex; align-items: center; justify-content: space-between;
@@ -543,6 +562,7 @@ input, textarea { caret-color: var(--green); }
   .mini-care-list svg { color: var(--green); flex: none; }
 
   .auth-visual-bottom { margin-top: 18px; }
+  .auth-visual-copy { animation: authCopyIn .45s cubic-bezier(.22, 1, .36, 1); }
   .auth-visual-badge {
     width: 42px; height: 42px; border-radius: 12px;
     background: linear-gradient(145deg, #27944a, #196b34);
@@ -557,10 +577,23 @@ input, textarea { caret-color: var(--green); }
   }
   .auth-slide-dots { display: flex; gap: 8px; margin-top: 20px; }
   .auth-slide-dots button {
-    flex: 1; height: 3.5px; border-radius: 99px;
-    background: rgba(255, 255, 255, .24); transition: background-color .2s;
+    position: relative; overflow: hidden;
+    flex: 1; height: 4px; border-radius: 99px;
+    background: rgba(255, 255, 255, .22);
   }
-  .auth-slide-dots button.on { background: #fff; }
+  .auth-slide-dots button.on::after {
+    content: ""; position: absolute; inset: 0; border-radius: 99px;
+    background: #fff; transform-origin: left;
+    animation: authBarFill 4.2s linear forwards;
+  }
+  .auth-slide-dots button.on.paused::after { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vec-sun, .vec-drop, .vec-badge, .vec-plant, .vec-scan,
+  .auth-mini-card.is-back, .auth-mini-card.is-focus,
+  .auth-visual-copy, .auth-slide-dots button.on::after {
+    animation: none;
+  }
 }
 /* ===== 16. Diskusi dari server ===== */
 .disc-card h3 { font-size: 14px; }
