@@ -22,9 +22,11 @@ app.disable("x-powered-by");
 app.set("trust proxy", 1);
 app.use(
   helmet({
-    // Izinkan YouTube embed, Google Fonts, Google Sign-In, dan pratinjau foto data-URL saat frontend disajikan langsung
+    // Izinkan YouTube embed (butuh Referer), Google Fonts, Google Sign-In (popup), dan pratinjau foto data-URL
     contentSecurityPolicy: false,
     crossOriginResourcePolicy: { policy: "cross-origin" },
+    crossOriginOpenerPolicy: { policy: "same-origin-allow-popups" },
+    referrerPolicy: { policy: "strict-origin-when-cross-origin" },
   })
 );
 app.use(cors({ origin: env.clientOrigins }));
