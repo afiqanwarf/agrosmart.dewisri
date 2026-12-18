@@ -1,0 +1,31 @@
+{
+  "name": "AgroSmart — KWT Dewi Sri Patikraja",
+  "short_name": "AgroSmart",
+  "description": "Aplikasi web diagnosis penyakit tanaman AI, pantauan cuaca realtime, jadwal perawatan berkala, dan edukasi pertanian KWT Dewi Sri Patikraja.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f8f5",
+  "theme_color": "#1d6b35",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

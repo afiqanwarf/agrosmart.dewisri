@@ -1,6 +1,7 @@
-import { Route, Routes } from "react-router-dom";
+import { Outlet, Route, Routes } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import ProtectedRoute from "./components/layout/ProtectedRoute";
+import { useAuth } from "./context/AuthContext";
 import About from "./pages/About";
 import ArticleDetail from "./pages/ArticleDetail";
 import Community from "./pages/Community";
@@ -13,6 +14,7 @@ import Education from "./pages/Education";
 import Favorites from "./pages/Favorites";
 import Help from "./pages/Help";
 import Home from "./pages/Home";
+import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import MyPlants from "./pages/MyPlants";
 import Notifications from "./pages/Notifications";
@@ -22,6 +24,11 @@ import Register from "./pages/Register";
 import Splash from "./pages/Splash";
 import Weather from "./pages/Weather";
 
+function RootGate() {
+  const { user } = useAuth();
+  return user ? <Outlet /> : <Landing />;
+}
+
 export default function App() {
   return (
     <Routes>
@@ -30,10 +37,16 @@ export default function App() {
       <Route path="/masuk" element={<Login />} />
       <Route path="/daftar" element={<Register />} />
 
-      {/* Halaman yang butuh login */}
-      <Route element={<ProtectedRoute />}>
+      {/* "/" menampilkan Landing Page saat belum login, dan Beranda setelah login */}
+      <Route element={<RootGate />}>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
+        </Route>
+      </Route>
+
+      {/* Halaman lain yang butuh login */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<Layout />}>
           <Route path="/komunitas" element={<Community />} />
           <Route path="/edukasi" element={<Education />} />
           <Route path="/akun" element={<Profile />} />

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /masuk
+Allow: /daftar
+Disallow: /api/
+
+Sitemap: https://agrosmartdewisri.my.id/sitemap.xml
