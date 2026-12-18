@@ -10,11 +10,16 @@ import routes from "./routes/index.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const UPLOADS_DIR = path.resolve(__dirname, "../uploads");
-const FRONTEND_DIST = path.resolve(__dirname, "../../agrosmart-frontend/dist");
+const FRONTEND_DIST = [
+  path.resolve(__dirname, "../../agrosmart-frontend/dist"),
+  path.resolve(__dirname, "../dist"),
+  path.resolve(__dirname, "../public"),
+].find((dir) => existsSync(path.join(dir, "index.html")));
 mkdirSync(path.join(UPLOADS_DIR, "discussions"), { recursive: true });
 
 const app = express();
 app.disable("x-powered-by");
+app.set("trust proxy", 1);
 app.use(
   helmet({
     // Izinkan YouTube embed, Google Fonts, Google Sign-In, dan pratinjau foto data-URL saat frontend disajikan langsung
@@ -33,7 +38,7 @@ app.use("/api/uploads", express.static(UPLOADS_DIR, { maxAge: "7d" }));
 app.use("/api", routes);
 app.use("/api", notFound);
 
-if (existsSync(FRONTEND_DIST)) {
+if (FRONTEND_DIST) {
   app.use(express.static(FRONTEND_DIST, { maxAge: "1d" }));
   app.get("*", (_req, res) => {
     res.sendFile(path.join(FRONTEND_DIST, "index.html"));

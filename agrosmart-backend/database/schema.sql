@@ -1,6 +1,5 @@
 -- Struktur database AgroSmart. Aman dijalankan berulang (IF NOT EXISTS).
-CREATE DATABASE IF NOT EXISTS agrosmart CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE agrosmart;
+-- Untuk phpMyAdmin / hosting: pilih dulu database tujuan (misal agrosmart atau u123_agrosmart), lalu import file ini.
 
 CREATE TABLE IF NOT EXISTS users (
   id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

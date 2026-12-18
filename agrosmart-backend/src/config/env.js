@@ -1,6 +1,5 @@
 // Membaca file .env dan memastikan isinya lengkap sebelum server jalan.
-import dotenv from "dotenv";
-dotenv.config({ override: true });
+import "dotenv/config";
 
 for (const key of ["JWT_SECRET", "DB_NAME"]) {
   if (!process.env[key]) {

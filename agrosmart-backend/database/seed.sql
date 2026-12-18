@@ -1,4 +1,4 @@
-USE agrosmart;
+-- Data awal tanaman & kode undangan. Pilih database tujuan terlebih dulu sebelum import.
 -- Kode undangan contoh. Ganti dengan kode rahasia dari pengurus sebelum dipakai sungguhan.
 INSERT IGNORE INTO invite_codes (code) VALUES ('DEWISRI');
 
