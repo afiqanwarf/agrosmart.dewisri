@@ -1,4 +1,4 @@
-import { Bell, Camera, CheckCircle2, ChevronRight, CloudSun, Droplets, Flower2, Leaf, MapPin, PlayCircle, ScanLine, Sprout } from "lucide-react";
+import { Bell, Camera, CheckCircle2, ChevronRight, Clock, CloudSun, Droplets, Flower2, Leaf, MapPin, PlayCircle, ScanLine, Sprout } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "../assets/images/Logo Agrosmart.svg";
 import ArticleCard from "../components/ui/ArticleCard";
@@ -133,24 +133,23 @@ export default function Home() {
             <Link to="/perawatan" className="card m-summary-card">
               <div className="m-summary-top">
                 <span className="m-summary-loc"><Sprout size={13} /> Perawatan</span>
-                {dueCount === 0 && totalMonitored > 0 ? (
-                  <CheckCircle2 size={20} color="#1d6b35" />
-                ) : (
-                  <span className={`m-care-pill ${dueCount > 0 ? "warn" : "ok"}`}>
-                    {totalMonitored === 0 ? "Mulai" : dueCount > 0 ? `${dueCount} tugas` : "Aman"}
-                  </span>
-                )}
+                <span className={`m-care-badge ${dueCount > 0 ? "warn" : "ok"}`} aria-hidden="true">
+                  {dueCount > 0 ? <Clock size={14} /> : totalMonitored > 0 ? <CheckCircle2 size={14} /> : <Sprout size={14} />}
+                </span>
               </div>
               <b className="m-summary-val">
-                {totalMonitored === 0 ? "Belum Ada" : dueCount > 0 ? `${dueCount} Perlu Cek` : "Selesai"}
+                {totalMonitored === 0 ? "Belum Ada" : dueCount > 0 ? `${dueCount} Tugas` : "Selesai"}
               </b>
               <small>
                 {totalMonitored === 0
-                  ? "Tambah tanaman untuk jadwal rutin"
+                  ? "Tambah tanaman untuk jadwal"
                   : dueCount > 0
-                  ? "Ada jadwal perawatan hari ini"
-                  : "Semua tanaman sudah dirawat"}
+                  ? "Perlu dicek hari ini"
+                  : "Semua tanaman terawat"}
               </small>
+              <span className="m-summary-foot">
+                <Leaf size={12} /> {totalMonitored === 0 ? "Mulai pantau" : `${totalMonitored} tanaman aktif`}
+              </span>
             </Link>
           </div>
         </section>
