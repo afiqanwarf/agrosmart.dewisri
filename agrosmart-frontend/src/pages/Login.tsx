@@ -95,9 +95,11 @@ export default function Login() {
 
       <div className="auth-footer">
         <p className="auth-switch">Belum punya akun? <Link to="/daftar">Daftar sekarang</Link></p>
-        <button type="button" className="auth-demo-btn" onClick={fillDemo}>
-          Isi akun demo (081234567890)
-        </button>
+        {import.meta.env.DEV && (
+          <button type="button" className="auth-demo-btn" onClick={fillDemo}>
+            Isi akun demo (081234567890)
+          </button>
+        )}
       </div>
     </AuthShell>
   );
