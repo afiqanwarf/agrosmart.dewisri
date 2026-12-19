@@ -1,3 +1,5 @@
+import { createPortal } from "react-dom";
+
 interface Props {
   open: boolean; title: string; text: string; confirmLabel: string;
   onConfirm: () => void; onCancel: () => void;
@@ -5,7 +7,7 @@ interface Props {
 
 export default function ConfirmDialog({ open, title, text, confirmLabel, onConfirm, onCancel }: Props) {
   if (!open) return null;
-  return (
+  return createPortal(
     <div className="overlay" onClick={onCancel}>
       <div className="dialog" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
         <h3>{title}</h3>
@@ -15,6 +17,7 @@ export default function ConfirmDialog({ open, title, text, confirmLabel, onConfi
           <button className="btn-danger" onClick={onConfirm}>{confirmLabel}</button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

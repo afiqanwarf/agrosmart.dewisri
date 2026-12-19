@@ -33,7 +33,7 @@ small, .meta { color: var(--muted); font-size: 12px; }
 
 @media (min-width: 1024px) {
   .bottom-nav, .mobile-only { display: none !important; }
-  .sidebar { display: flex; flex-direction: column; gap: 4px; position: fixed; inset: 0 auto 0 0; width: var(--sidebar-w);
+  .sidebar { display: flex; flex-direction: column; gap: 4px; position: fixed; inset: 0 auto 0 0; width: var(--sidebar-w); z-index: 30;
     background: #fff; padding: 20px 14px; overflow-y: auto; }
   .main { margin-left: var(--sidebar-w); }
   .topbar { display: flex; align-items: center; gap: 18px; padding: 20px 28px 0; }
