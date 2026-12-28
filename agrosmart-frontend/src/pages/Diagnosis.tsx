@@ -33,7 +33,7 @@ export default function Diagnosis() {
   const [preview, setPreview] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
-  const [feedback, setFeedback] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<{ title: string; message: string } | null>(null);
   const [histFilter, setHistFilter] = useState<HistFilter>("all");
   const [deleteId, setDeleteId] = useState<number | null>(null);
 
@@ -76,7 +76,7 @@ export default function Diagnosis() {
     try {
       const res = await analyzeImage(file);
       if (res.outcome !== "ok") {
-        setFeedback(res.message);
+        setFeedback({ title: "Perlu foto ulang", message: res.message });
         return;
       }
       navigate(`/diagnosis/hasil?id=${res.diagnosis.id}`, {
@@ -84,7 +84,7 @@ export default function Diagnosis() {
       });
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Gagal menganalisis foto. Coba lagi.";
-      setFeedback(msg);
+      setFeedback({ title: "Analisis belum berhasil", message: msg });
       toast(msg, "error");
     } finally {
       setAnalyzing(false);
@@ -156,8 +156,8 @@ export default function Diagnosis() {
           <div className="diag-alert" style={{ borderRadius: 12 }} role="alert">
             <AlertTriangle size={18} />
             <div>
-              <b>Perlu foto ulang</b>
-              <p>{feedback}</p>
+              <b>{feedback.title}</b>
+              <p>{feedback.message}</p>
             </div>
           </div>
         )}

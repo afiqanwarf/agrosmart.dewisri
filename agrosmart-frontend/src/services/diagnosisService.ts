@@ -4,7 +4,7 @@ import { api } from "./api";
 
 export async function analyzeImage(file: File): Promise<DiagnosisAnalyzeResponse> {
   const [image, thumb] = await Promise.all([
-    compressJpeg(file, 1280, 1_300_000),
+    compressJpeg(file, 1024, 500_000),
     compressJpeg(file, 480, 130_000),
   ]);
   return api<DiagnosisAnalyzeResponse>("/diagnoses/analyze", {

@@ -1,3 +1,10 @@
+import dns from "node:dns";
+import net from "node:net";
+
+// Prioritaskan IPv4 agar koneksi ke Gemini/Open-Meteo tidak menggantung di server shared hosting
+dns.setDefaultResultOrder("ipv4first");
+if (typeof net.setDefaultAutoSelectFamily === "function") net.setDefaultAutoSelectFamily(false);
+
 import app from "./app.js";
 import { pool } from "./config/db.js";
 import { ensureSchema } from "./config/ensureSchema.js";

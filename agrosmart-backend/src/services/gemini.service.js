@@ -1,6 +1,11 @@
 // Pemanggil Google Gemini (REST). Satu-satunya file yang tahu cara bicara dengan Gemini.
+import dns from "node:dns";
+import net from "node:net";
 import { env } from "../config/env.js";
 import { HttpError } from "../utils/HttpError.js";
+
+dns.setDefaultResultOrder("ipv4first");
+if (typeof net.setDefaultAutoSelectFamily === "function") net.setDefaultAutoSelectFamily(false);
 
 const SYSTEM_INSTRUCTION = `Kamu adalah asisten penyuluh pertanian untuk Kelompok Wanita Tani (KWT) di Banyumas, Jawa Tengah.
 Tugasmu: memeriksa SATU foto tanaman (daun, buah, batang, atau seluruh tanaman) dan memberi diagnosis awal yang aman dan mudah dipahami ibu-ibu petani.
@@ -82,7 +87,7 @@ function finalError(status) {
 }
 
 // Mencoba model utama, lalu model cadangan. Mengembalikan { data, model } (model = yang benar-benar menjawab).
-async function callGemini(body, timeoutMs = 25000) {
+async function callGemini(body, timeoutMs = 20000) {
   const { apiKey, model, fallbackModels } = env.gemini;
   if (!apiKey) throw new HttpError(503, "Fitur diagnosis AI belum diaktifkan di server.");
   if (running >= MAX_CONCURRENT) throw new HttpError(429, "Sedang banyak yang memakai diagnosis. Coba lagi sebentar lagi.");
@@ -90,7 +95,7 @@ async function callGemini(body, timeoutMs = 25000) {
   running++;
   try {
     const chain = [model, ...fallbackModels.filter((m) => m !== model)];
-    const deadline = Date.now() + 70000; // total waktu tunggu dibatasi
+    const deadline = Date.now() + 50000; // jaga total waktu tunggu di bawah batas gateway hosting (60 detik)
     let lastStatus = 0;
 
     for (const m of chain) {
